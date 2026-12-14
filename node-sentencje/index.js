@@ -2,6 +2,7 @@ import express from 'express';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sledzenie } from './lib/sledzenie.js'; 
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,15 +18,8 @@ async function wczytajSentencje() {
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use((req, res, next) => {
-  console.log(`2. serwer: przyszło żądanie ${req.method} ${req.url}`);
-  res.on('finish', () => {
-    console.log(`3. serwer: odpowiedź wysłana, status ${res.statusCode}`);
-  });
-  next();
-});
+app.use(sledzenie); 
 
-// Obsługa strony głównej `/` (lub zmień 'test.html' na 'strona.html', jeśli ma to być szablon z ../szablony)
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'test.html'));
 });
