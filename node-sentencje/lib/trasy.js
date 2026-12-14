@@ -38,4 +38,10 @@ trasy.get('/api/sentencje/:numer', async (req, res) => {
   res.json({ tekst });
 });
 
+trasy.get('/api/losowa', async (req, res) => { 
+const sentencje = await wczytajSentencje(); 
+const numer = Math.floor(Math.random() * sentencje.length); 
+res.json({ numer, tekst: sentencje[numer] }); 
+}); 
+
 export default trasy;
